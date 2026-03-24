@@ -617,6 +617,9 @@ Below is a comprehensive list of all available blocks, categorized by their prim
 |------------|-------------|
 | [Agent Executor](block-integrations/misc.md#agent-executor) | Executes an existing agent inside your agent |
 | [AutoPilot](block-integrations/misc.md#autopilot) | Execute tasks using AutoGPT AutoPilot with full access to platform tools (agent management, workspace files, web fetch, block execution, and more) |
+| [Joy Discover Agents](block-integrations/misc.md#joy-discover-agents) | Discover trusted agents from the Joy network |
+| [Joy Should Trust](block-integrations/misc.md#joy-should-trust) | Simple trust gate for agent verification |
+| [Joy Trust Verify](block-integrations/misc.md#joy-trust-verify) | Verify an agent's trustworthiness using the Joy trust network |
 
 ## CRM Services
 
