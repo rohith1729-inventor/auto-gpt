@@ -37,7 +37,7 @@ jobs:
 
       - id: changes-in
         name: Determine affected subprojects
-        uses: dorny/paths-filter@v3
+        uses: dorny/paths-filter@v4
         with:
           filters: |
             original_autogpt:
