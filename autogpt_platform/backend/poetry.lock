@@ -1381,14 +1381,14 @@ files = [
 
 [[package]]
 name = "exa-py"
-version = "1.16.1"
+version = "2.10.0"
 description = "Python SDK for Exa API."
 optional = false
 python-versions = ">=3.9"
 groups = ["main"]
 files = [
-    {file = "exa_py-1.16.1-py3-none-any.whl", hash = "sha256:3b323ed32725b72110720306ea12da09161cfa9c8ac64797a9c0b66869741f27"},
-    {file = "exa_py-1.16.1.tar.gz", hash = "sha256:3cb371b8efd321881a8217070f16afdac5afbaa9229177f80d5c427e1a6dbd59"},
+    {file = "exa_py-2.10.0-py3-none-any.whl", hash = "sha256:1618884c7e2f32cd8db39cf9b7586e6f3c322e1586062d5c8b6b341aea3210a7"},
+    {file = "exa_py-2.10.0.tar.gz", hash = "sha256:f76fb465a45dfec15d0b8bd8e43ba6559fcf2c0dff16e618eff2b45859267e68"},
 ]
 
 [package.dependencies]
@@ -8976,4 +8976,4 @@ cffi = ["cffi (>=1.17,<2.0) ; platform_python_implementation != \"PyPy\" and pyt
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<3.14"
-content-hash = "938e93b7de4005bdd60ce5fb542a63df79115f9e21b1cb9940a19605f00d354a"
+content-hash = "453a3927d22d66d420044c11475cdb796d88c85ffa8b05bfa5d4f83baec01349"
