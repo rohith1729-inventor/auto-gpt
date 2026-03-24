@@ -1,5 +1,6 @@
 import type { CoPilotUsageStatus } from "@/app/api/__generated__/models/coPilotUsageStatus";
 import Link from "next/link";
+import { useResetRateLimit } from "../../hooks/useResetRateLimit";
 
 export function formatResetTime(
   resetsAt: Date | string,
@@ -70,6 +71,22 @@ function UsageBar({
   );
 }
 
+function ResetButton({ cost }: { cost: number }) {
+  const { resetUsage, isPending } = useResetRateLimit();
+
+  return (
+    <button
+      onClick={() => resetUsage()}
+      disabled={isPending}
+      className="mt-1 w-full rounded-md bg-violet-600 px-2 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-violet-700 disabled:opacity-50"
+    >
+      {isPending
+        ? "Resetting..."
+        : `Reset daily limit for $${(cost / 100).toFixed(2)}`}
+    </button>
+  );
+}
+
 export function UsagePanelContent({
   usage,
   showBillingLink = true,
@@ -79,6 +96,9 @@ export function UsagePanelContent({
 }) {
   const hasDailyLimit = usage.daily.limit > 0;
   const hasWeeklyLimit = usage.weekly.limit > 0;
+  const isDailyExhausted =
+    hasDailyLimit && usage.daily.used >= usage.daily.limit;
+  const resetCost = usage.reset_cost ?? 0;
 
   if (!hasDailyLimit && !hasWeeklyLimit) {
     return (
@@ -105,6 +125,7 @@ export function UsagePanelContent({
           resetsAt={usage.weekly.resets_at}
         />
       )}
+      {isDailyExhausted && resetCost > 0 && <ResetButton cost={resetCost} />}
       {showBillingLink && (
         <Link
           href="/profile/credits"
